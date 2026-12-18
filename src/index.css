@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-shop-900 text-slate-200 antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  /* Champs de date/heure lisibles sur fond sombre (iOS) */
+  input[type='datetime-local'],
+  input[type='date'] {
+    @apply text-slate-100;
+  }
+}
+
+@layer utilities {
+  /* Safe areas iPhone (encoche + barre gestuelle) */
+  .safe-pt {
+    padding-top: env(safe-area-inset-top);
+  }
+  .safe-pb {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .safe-px {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl bg-shop-850 ring-1 ring-white/5;
+  }
+
+  .btn {
+    @apply inline-flex min-h-touch items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply bg-brand-500 text-shop-950 hover:bg-brand-400;
+  }
+  .btn-ghost {
+    @apply bg-white/5 text-slate-200 ring-1 ring-white/10 hover:bg-white/10;
+  }
+  .btn-danger {
+    @apply bg-red-500/15 text-red-300 ring-1 ring-red-500/30 hover:bg-red-500/25;
+  }
+
+  .input {
+    @apply w-full rounded-xl bg-shop-900 px-3 py-2.5 text-slate-100 ring-1 ring-white/10 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/60;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-slate-400;
+  }
+
+  .chip {
+    @apply inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 text-xs font-semibold ring-1 transition;
+  }
+  .chip-off {
+    @apply bg-white/5 text-slate-400 ring-white/10 hover:bg-white/10;
+  }
+  .chip-on {
+    @apply bg-brand-500/20 text-brand-400 ring-brand-500/50;
+  }
+}

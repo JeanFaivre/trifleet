@@ -1,7 +1,7 @@
 // Contexte flotte : source de vérité unique (véhicules, interventions, tickets)
 // + persistance automatique dans localStorage à chaque mutation.
 import { createContext, useContext, useEffect, useMemo, useReducer } from 'react'
-import { initialState, saveState, buildSeedState, normalizeState } from '../lib/storage'
+import { initialState, saveState, buildSeedState, normalizeState, normalizeVehicle } from '../lib/storage'
 import { uid, nowIso } from '../lib/format'
 
 const FleetContext = createContext(null)
@@ -45,6 +45,17 @@ function reducer(state, action) {
       return {
         ...state,
         vehicles: state.vehicles.map((v) => (v.id === action.id ? { ...v, ...action.patch } : v))
+      }
+
+    case 'addVehicle':
+      return { ...state, vehicles: [...state.vehicles, normalizeVehicle(action.vehicle)] }
+
+    case 'deleteVehicle':
+      return {
+        ...state,
+        vehicles: state.vehicles.filter((v) => v.id !== action.id),
+        logs: state.logs.filter((l) => l.vehicle_id !== action.id),
+        tickets: state.tickets.filter((t) => t.vehicle_id !== action.id)
       }
 
     case 'reset':
@@ -116,6 +127,41 @@ export function FleetProvider({ children }) {
 
       updateVehicle(id, patch) {
         dispatch({ type: 'updateVehicle', id, patch })
+      },
+
+      /** Crée un véhicule (gestion du parc). L'identifiant doit être unique. */
+      addVehicle(input) {
+        const vehicle = {
+          id: String(input.id || '').trim(),
+          name: (input.name || '').trim(),
+          plate: (input.plate || '').trim(),
+          brand_model: (input.brand_model || '').trim(),
+          serial_number: (input.serial_number || '').trim(),
+          motor_type: (input.motor_type || '').trim(),
+          battery_serial: (input.battery_serial || '').trim(),
+          odometer_km: Math.max(0, Number(input.odometer_km || 0)),
+          status: input.status || 'operationnel',
+          assigned_to: (input.assigned_to || '').trim(),
+          created_at: nowIso(),
+          retired: false,
+          retired_at: null
+        }
+        dispatch({ type: 'addVehicle', vehicle })
+        return vehicle
+      },
+
+      /** Réforme (archive) ou réactive un véhicule. L'historique est conservé. */
+      setVehicleRetired(id, retired) {
+        dispatch({
+          type: 'updateVehicle',
+          id,
+          patch: { retired, retired_at: retired ? nowIso() : null }
+        })
+      },
+
+      /** Suppression définitive : le véhicule et tout son historique sont retirés. */
+      deleteVehicle(id) {
+        dispatch({ type: 'deleteVehicle', id })
       },
 
       toggleTicketResolved(id, resolved) {

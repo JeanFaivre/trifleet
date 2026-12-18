@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   Database,
   Download,
@@ -7,6 +8,7 @@ import {
   Share,
   Smartphone,
   Sparkles,
+  Truck,
   Upload,
   Wifi
 } from 'lucide-react'
@@ -78,6 +80,7 @@ function Row({ icon: Icon, label, sub, onClick, danger = false, as = 'button', h
 export default function Settings() {
   const { state, importState, resetToDemo } = useFleet()
   const { canInstall, isIos, installed, promptInstall } = useInstallPrompt()
+  const navigate = useNavigate()
   const fileInputRef = useRef(null)
   const [message, setMessage] = useState(null)
 
@@ -187,6 +190,20 @@ export default function Settings() {
               </>
             )}
           </div>
+        </Section>
+
+        {/* Gestion du parc (admin) */}
+        <Section
+          title="Parc de triporteurs"
+          icon={Truck}
+          hint="Ajouter des véhicules, modifier leurs informations ou les réformer."
+        >
+          <Row
+            icon={Truck}
+            label="Gestion du parc"
+            sub={`${state.vehicles.length} véhicule(s) — ajout, édition, réforme`}
+            onClick={() => navigate('/admin')}
+          />
         </Section>
 
         {/* Export */}

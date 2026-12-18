@@ -44,6 +44,12 @@ Aucun serveur, aucun compte : toutes les données sont stockées **localement da
 - **Import JSON** : restaurer une sauvegarde complète.
 - **Jeu de démonstration** : 3 triporteurs pré-remplis avec un historique réaliste (réinitialisable à tout moment).
 
+### 6. Gestion du parc — admin (`/admin`, accessible depuis Paramètres)
+- **Ajouter un triporteur** : fiche complète (identifiant, immatriculation, marque/modèle, n° de série, motorisation, batterie, km, statut, affectation).
+- **Modifier** les informations d'un véhicule existant.
+- **Réformer** (archiver) un véhicule : il quitte le parc actif (dashboard et KPI), son historique est conservé, et il reste **réactivable**.
+- **Supprimer définitivement** : efface le véhicule et tout son historique (action irréversible, avec confirmation).
+
 ---
 
 ## Utilisation sur le terrain

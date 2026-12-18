@@ -31,6 +31,21 @@ export function vehicleById(state, id) {
   return state.vehicles.find((v) => v.id === id) || null
 }
 
+/** Un véhicule réformé (archivé) sort du parc actif : il n'apparaît plus dans la flotte. */
+export function isActiveVehicle(vehicle) {
+  return !vehicle?.retired
+}
+
+/** Véhicules en service (hors véhicules réformés). */
+export function activeVehicles(state) {
+  return state.vehicles.filter(isActiveVehicle)
+}
+
+/** Véhicules réformés (archivés). */
+export function retiredVehicles(state) {
+  return state.vehicles.filter((v) => v.retired)
+}
+
 /**
  * État d'usure par catégorie pour un véhicule : km parcourus depuis la
  * dernière intervention de chaque catégorie, comparés à l'intervalle recommandé.
@@ -72,11 +87,12 @@ export function alertSummary(vehicle, logs) {
   }
 }
 
-/** KPI du tableau de bord flotte. */
+/** KPI du tableau de bord flotte (véhicules réformés exclus). */
 export function fleetKpis(state) {
-  const total = state.vehicles.length
-  const operational = state.vehicles.filter((v) => v.status === 'operationnel').length
-  const immobilised = state.vehicles.filter((v) => v.status === 'immobilise').length
+  const fleet = activeVehicles(state)
+  const total = fleet.length
+  const operational = fleet.filter((v) => v.status === 'operationnel').length
+  const immobilised = fleet.filter((v) => v.status === 'immobilise').length
   const openTickets = state.tickets.filter((t) => !t.resolved).length
 
   const partsCostThisMonth = state.logs

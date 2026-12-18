@@ -15,7 +15,7 @@ import VehicleCard from '../components/VehicleCard'
 import EmptyState from '../components/EmptyState'
 import Chip from '../components/Chip'
 import { useFleet } from '../context/FleetContext'
-import { alertSummary, fleetKpis, logsForVehicle, openTicketsForVehicle } from '../lib/selectors'
+import { alertSummary, activeVehicles, fleetKpis, logsForVehicle, openTicketsForVehicle } from '../lib/selectors'
 import { formatMoney } from '../lib/format'
 
 const FILTERS = [
@@ -31,10 +31,10 @@ export default function Dashboard() {
 
   const kpis = useMemo(() => fleetKpis(state), [state])
 
-  // Alertes préventives + tickets ouverts, calculés une fois pour toute la flotte.
+  // Alertes préventives + tickets ouverts, calculés une fois pour toute la flotte active.
   const enriched = useMemo(
     () =>
-      state.vehicles.map((v) => {
+      activeVehicles(state).map((v) => {
         const logs = logsForVehicle(state, v.id)
         return {
           vehicle: v,

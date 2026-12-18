@@ -4,6 +4,7 @@ import BottomNav from './BottomNav'
 import VehiclePickerSheet from './VehiclePickerSheet'
 import MaintenanceForm from './MaintenanceForm'
 import { useFleet } from '../context/FleetContext'
+import { activeVehicles } from '../lib/selectors'
 
 /**
  * Coquille de l'app : contenu scrollable + navigation basse + flux « log rapide »
@@ -27,7 +28,7 @@ export default function Layout() {
       <VehiclePickerSheet
         open={pickerOpen}
         onClose={() => setPickerOpen(false)}
-        vehicles={state.vehicles}
+        vehicles={activeVehicles(state)}
         onPick={(id) => {
           setPickerOpen(false)
           setTargetId(id)

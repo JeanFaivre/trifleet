@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import {
+  Ban,
   BatteryCharging,
   Check,
   Cpu,
@@ -165,15 +166,29 @@ export default function VehicleDetail() {
           </div>
         </div>
 
-        {/* Actions principales */}
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          <button type="button" onClick={() => setLogOpen(true)} className="btn btn-primary py-3.5 text-base">
-            <Plus size={20} /> Loguer une intervention
-          </button>
-          <button type="button" onClick={() => setIssueOpen(true)} className="btn btn-ghost py-3.5 text-base">
-            <TriangleAlert size={18} /> Signaler un défaut
-          </button>
-        </div>
+        {/* Actions principales (masquées pour un véhicule réformé) */}
+        {vehicle.retired ? (
+          <div className="card flex items-center gap-3 p-3.5 ring-1 ring-slate-500/25">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-slate-500/15 text-slate-300">
+              <Ban size={18} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-slate-200">Véhicule réformé</p>
+              <p className="text-xs text-slate-500">
+                Hors parc actif. Réactivable depuis Paramètres → Gestion du parc.
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <button type="button" onClick={() => setLogOpen(true)} className="btn btn-primary py-3.5 text-base">
+              <Plus size={20} /> Loguer une intervention
+            </button>
+            <button type="button" onClick={() => setIssueOpen(true)} className="btn btn-ghost py-3.5 text-base">
+              <TriangleAlert size={18} /> Signaler un défaut
+            </button>
+          </div>
+        )}
 
         {/* Fiche technique */}
         <div className="card px-3.5 py-1.5">

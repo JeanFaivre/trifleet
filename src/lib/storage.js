@@ -9,9 +9,19 @@ export function normalizeState(input) {
   return {
     version: 1,
     seeded_at: state.seeded_at || null,
-    vehicles: Array.isArray(state.vehicles) ? state.vehicles : [],
+    vehicles: (Array.isArray(state.vehicles) ? state.vehicles : []).map(normalizeVehicle),
     logs: Array.isArray(state.logs) ? state.logs : [],
     tickets: Array.isArray(state.tickets) ? state.tickets : []
+  }
+}
+
+/** Garantit la présence des champs optionnels d'un véhicule (dont l'archivage). */
+export function normalizeVehicle(vehicle) {
+  const v = vehicle && typeof vehicle === 'object' ? vehicle : {}
+  return {
+    retired: false,
+    retired_at: null,
+    ...v
   }
 }
 

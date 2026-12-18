@@ -4,6 +4,7 @@ import Layout from './components/Layout'
 import Dashboard from './pages/Dashboard'
 import VehicleDetail from './pages/VehicleDetail'
 import Settings from './pages/Settings'
+import Admin from './pages/Admin'
 
 // BASE_URL vaut '/' en local et '/<depot>/' sur GitHub Pages : le routeur suit le chemin de base.
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/vehicle/:id" element={<VehicleDetail />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/admin" element={<Admin />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>

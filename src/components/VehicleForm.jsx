@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react'
 import { Check } from 'lucide-react'
 import Sheet from './Sheet'
 import Chip from './Chip'
+import TagEditor from './TagEditor'
 import { STATUSES } from '../lib/constants'
 import { useFleet } from '../context/FleetContext'
+import { fleetSites, fleetTags } from '../lib/selectors'
 
 function blankForm() {
   return {
@@ -16,7 +18,9 @@ function blankForm() {
     battery_serial: '',
     odometer_km: '',
     status: 'operationnel',
-    assigned_to: ''
+    assigned_to: '',
+    site: '',
+    tags: []
   }
 }
 
@@ -31,7 +35,9 @@ function formFromVehicle(v) {
     battery_serial: v.battery_serial || '',
     odometer_km: v.odometer_km ?? '',
     status: v.status || 'operationnel',
-    assigned_to: v.assigned_to || ''
+    assigned_to: v.assigned_to || '',
+    site: v.site || '',
+    tags: Array.isArray(v.tags) ? v.tags : []
   }
 }
 
@@ -44,6 +50,8 @@ export default function VehicleForm({ open, onClose, vehicle = null }) {
   const isEdit = Boolean(vehicle)
   const [form, setForm] = useState(blankForm)
   const [error, setError] = useState(null)
+  const tagSuggestions = fleetTags(state)
+  const siteSuggestions = fleetSites(state, { includeRetired: true })
 
   useEffect(() => {
     if (!open) return
@@ -88,7 +96,7 @@ export default function VehicleForm({ open, onClose, vehicle = null }) {
     >
       <form id="vehicle-form" onSubmit={handleSubmit} className="space-y-4">
         {error && (
-          <div className="rounded-xl bg-red-500/15 px-3.5 py-3 text-sm text-red-200 ring-1 ring-red-500/30">
+          <div className="rounded-xl bg-red-500/10 px-3.5 py-3 text-sm text-red-600 ring-1 ring-red-500/25 dark:text-red-300">
             {error}
           </div>
         )}
@@ -202,10 +210,36 @@ export default function VehicleForm({ open, onClose, vehicle = null }) {
             type="text"
             value={form.assigned_to}
             onChange={(e) => set({ assigned_to: e.target.value })}
-            placeholder="Ex : Dépôt Nord — Kevin M."
+            placeholder="Ex : Kevin M."
             className="input"
           />
         </label>
+
+        <label className="block">
+          <span className="label">Site d'affectation</span>
+          <input
+            type="text"
+            list="site-suggestions"
+            value={form.site}
+            onChange={(e) => set({ site: e.target.value })}
+            placeholder="Ex : Dépôt Nord"
+            className="input"
+          />
+          <datalist id="site-suggestions">
+            {siteSuggestions.map((s) => (
+              <option key={s} value={s} />
+            ))}
+          </datalist>
+        </label>
+
+        <div>
+          <span className="label">Étiquettes</span>
+          <TagEditor
+            value={form.tags}
+            onChange={(tags) => set({ tags })}
+            suggestions={tagSuggestions}
+          />
+        </div>
       </form>
     </Sheet>
   )

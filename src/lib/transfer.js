@@ -20,6 +20,7 @@ export function logsToCsv(state) {
     'Categorie',
     'Km intervention',
     'Description',
+    'Diagnostic',
     'Pieces',
     'Cout pieces (EUR)',
     'Duree (min)',
@@ -32,6 +33,7 @@ export function logsToCsv(state) {
     .sort((a, b) => new Date(b.date) - new Date(a.date))
     .map((log) => {
       const vehicle = state.vehicles.find((v) => v.id === log.vehicle_id)
+      const entries = log.entries || []
       const parts = (log.parts_used || [])
         .map((p) => `${p.name}${p.qty && Number(p.qty) !== 1 ? ` x${p.qty}` : ''}`)
         .join(' | ')
@@ -39,10 +41,11 @@ export function logsToCsv(state) {
         formatDateTime(log.date),
         vehicle ? vehicle.name || vehicle.id : log.vehicle_id,
         log.vehicle_id,
-        TYPE_BY_ID[log.type]?.label || log.type,
-        CATEGORY_BY_ID[log.category]?.label || log.category,
+        entries.map((e) => TYPE_BY_ID[e.type]?.label || e.type).join(' | '),
+        entries.map((e) => CATEGORY_BY_ID[e.category]?.label || e.category).join(' | '),
         log.odometer_at_service,
-        log.description,
+        entries.map((e) => e.description).filter(Boolean).join(' | '),
+        log.diagnostic || '',
         parts,
         partsCost(log.parts_used).toFixed(2),
         log.labor_minutes || 0,
@@ -80,6 +83,7 @@ export function vehiclesToCsv(state) {
   const header = [
     'ID',
     'Nom',
+    'Site',
     'Immatriculation',
     'Marque / Modele',
     'N° serie cadre',
@@ -87,12 +91,14 @@ export function vehiclesToCsv(state) {
     'Batterie',
     'Km',
     'Statut',
+    'Etiquettes',
     'Affecte a'
   ]
   const rows = state.vehicles.map((v) =>
     [
       v.id,
       v.name,
+      v.site,
       v.plate,
       v.brand_model,
       v.serial_number,
@@ -100,6 +106,7 @@ export function vehiclesToCsv(state) {
       v.battery_serial,
       v.odometer_km,
       STATUS_BY_ID[v.status]?.label || v.status,
+      (v.tags || []).join(' | '),
       v.assigned_to
     ].map(csvCell).join(';')
   )

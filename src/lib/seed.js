@@ -18,6 +18,8 @@ export function buildSeedState() {
       odometer_km: 3420,
       status: 'operationnel',
       assigned_to: 'Dépôt Nord — Kevin M.',
+      site: 'Dépôt Nord',
+      tags: ['Dépôt Nord', 'Prioritaire'],
       created_at: '2026-01-10T08:00:00.000Z'
     },
     {
@@ -31,6 +33,8 @@ export function buildSeedState() {
       odometer_km: 7850,
       status: 'a_surveiller',
       assigned_to: 'Site Marché — Sara L.',
+      site: 'Site Marché',
+      tags: ['Marché', 'Sous garantie'],
       created_at: '2026-01-10T08:05:00.000Z'
     },
     {
@@ -44,6 +48,8 @@ export function buildSeedState() {
       odometer_km: 1590,
       status: 'immobilise',
       assigned_to: 'Atelier — Inès R.',
+      site: 'Atelier',
+      tags: ['Atelier', 'Prototype'],
       created_at: '2026-01-10T08:10:00.000Z'
     }
   ]
@@ -408,5 +414,19 @@ export function buildSeedState() {
     }
   ]
 
-  return { version: 1, seeded_at: '2026-12-18T08:00:00.000Z', vehicles, logs, tickets }
+  // Filtres d'affichage de démonstration (chips persistés sur le dashboard).
+  const savedFilters = [
+    { id: 'flt-depot-nord', label: 'Dépôt Nord', status: 'all', tag: 'Dépôt Nord', alerts: false },
+    { id: 'flt-averifier', label: 'À vérifier', status: 'all', tag: 'Sous garantie', alerts: false }
+  ]
+
+  return {
+    version: 1,
+    seeded_at: '2026-12-18T08:00:00.000Z',
+    sites: ['Dépôt Nord', 'Site Marché', 'Atelier'],
+    vehicles,
+    logs,
+    tickets,
+    savedFilters
+  }
 }

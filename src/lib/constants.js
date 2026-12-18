@@ -1,27 +1,33 @@
 // Constantes métier : statuts, catégories, types d'intervention, sévérités.
-// Chaque entrée porte son libellé + ses classes Tailwind pour rester cohérent côté UI.
+// Chaque entrée porte son libellé + ses classes Tailwind (compatibles clair/sombre).
 
 export const STATUSES = [
   {
     id: 'operationnel',
     label: 'Opérationnel',
-    hex: '#34d399',
-    badge: 'bg-emerald-500/15 text-emerald-300 ring-emerald-500/30',
-    dot: 'bg-emerald-400'
+    short: 'Opé.',
+    hex: '#10b981',
+    badge: 'bg-emerald-500/15 text-emerald-600 ring-emerald-500/30 dark:text-emerald-300',
+    dot: 'bg-emerald-400',
+    bar: 'bg-emerald-500'
   },
   {
     id: 'a_surveiller',
     label: 'À surveiller',
-    hex: '#fbbf24',
-    badge: 'bg-amber-500/15 text-amber-300 ring-amber-500/30',
-    dot: 'bg-amber-400'
+    short: 'Surv.',
+    hex: '#f59e0b',
+    badge: 'bg-amber-500/15 text-amber-600 ring-amber-500/30 dark:text-amber-300',
+    dot: 'bg-amber-400',
+    bar: 'bg-amber-500'
   },
   {
     id: 'immobilise',
     label: 'Immobilisé',
-    hex: '#f87171',
-    badge: 'bg-red-500/15 text-red-300 ring-red-500/30',
-    dot: 'bg-red-400'
+    short: 'Immo.',
+    hex: '#ef4444',
+    badge: 'bg-red-500/15 text-red-600 ring-red-500/30 dark:text-red-300',
+    dot: 'bg-red-400',
+    bar: 'bg-red-500'
   }
 ]
 
@@ -39,18 +45,18 @@ export const CATEGORIES = [
 export const CATEGORY_BY_ID = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]))
 
 export const MAINT_TYPES = [
-  { id: 'preventif', label: 'Préventif', badge: 'bg-cyan-500/15 text-cyan-300 ring-cyan-500/30' },
-  { id: 'curatif', label: 'Curatif', badge: 'bg-violet-500/15 text-violet-300 ring-violet-500/30' },
-  { id: 'casse_accident', label: 'Casse / Accident', badge: 'bg-red-500/15 text-red-300 ring-red-500/30' },
-  { id: 'controle', label: 'Contrôle', badge: 'bg-slate-500/15 text-slate-300 ring-slate-500/30' }
+  { id: 'preventif', label: 'Préventif', badge: 'bg-cyan-500/15 text-cyan-600 ring-cyan-500/30 dark:text-cyan-300' },
+  { id: 'curatif', label: 'Curatif', badge: 'bg-violet-500/15 text-violet-600 ring-violet-500/30 dark:text-violet-300' },
+  { id: 'casse_accident', label: 'Casse / Accident', badge: 'bg-red-500/15 text-red-600 ring-red-500/30 dark:text-red-300' },
+  { id: 'controle', label: 'Contrôle', badge: 'bg-slate-500/15 text-slate-600 ring-slate-500/30 dark:text-slate-300' }
 ]
 
 export const TYPE_BY_ID = Object.fromEntries(MAINT_TYPES.map((t) => [t.id, t]))
 
 export const SEVERITIES = [
-  { id: 'basse', label: 'Basse', hex: '#60a5fa', badge: 'bg-blue-500/15 text-blue-300 ring-blue-500/30' },
-  { id: 'moyenne', label: 'Moyenne', hex: '#fbbf24', badge: 'bg-amber-500/15 text-amber-300 ring-amber-500/30' },
-  { id: 'critique', label: 'Critique', hex: '#f87171', badge: 'bg-red-500/15 text-red-300 ring-red-500/30' }
+  { id: 'basse', label: 'Basse', hex: '#3b82f6', badge: 'bg-blue-500/15 text-blue-600 ring-blue-500/30 dark:text-blue-300' },
+  { id: 'moyenne', label: 'Moyenne', hex: '#f59e0b', badge: 'bg-amber-500/15 text-amber-600 ring-amber-500/30 dark:text-amber-300' },
+  { id: 'critique', label: 'Critique', hex: '#ef4444', badge: 'bg-red-500/15 text-red-600 ring-red-500/30 dark:text-red-300' }
 ]
 
 export const SEVERITY_BY_ID = Object.fromEntries(SEVERITIES.map((s) => [s.id, s]))

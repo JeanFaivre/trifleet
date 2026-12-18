@@ -58,6 +58,38 @@ function reducer(state, action) {
         tickets: state.tickets.filter((t) => t.vehicle_id !== action.id)
       }
 
+    case 'addFilter':
+      return { ...state, savedFilters: [...(state.savedFilters || []), action.filter] }
+
+    case 'deleteFilter':
+      return { ...state, savedFilters: (state.savedFilters || []).filter((f) => f.id !== action.id) }
+
+    case 'removeTag':
+      return {
+        ...state,
+        vehicles: state.vehicles.map((v) => ({
+          ...v,
+          tags: (v.tags || []).filter((t) => t !== action.tag)
+        }))
+      }
+
+    case 'addSite':
+      return { ...state, sites: [...new Set([...(state.sites || []), action.name])] }
+
+    case 'renameSite':
+      return {
+        ...state,
+        sites: (state.sites || []).map((s) => (s === action.from ? action.to : s)),
+        vehicles: state.vehicles.map((v) => (v.site === action.from ? { ...v, site: action.to } : v))
+      }
+
+    case 'removeSite':
+      return {
+        ...state,
+        sites: (state.sites || []).filter((s) => s !== action.name),
+        vehicles: state.vehicles.map((v) => (v.site === action.name ? { ...v, site: '' } : v))
+      }
+
     case 'reset':
       return normalizeState(buildSeedState())
 
@@ -79,14 +111,20 @@ export function FleetProvider({ children }) {
       /** Ajoute une intervention. Met à jour le km du véhicule (et son statut si demandé). */
       addMaintenanceLog(input) {
         const { update_status: statusPatch, ...fields } = input
+        const entries = (fields.entries || [])
+          .filter((e) => e && e.type && e.category)
+          .map((e) => ({
+            type: e.type,
+            category: e.category,
+            description: (e.description || '').trim()
+          }))
         const log = {
           id: uid(),
           vehicle_id: fields.vehicle_id,
           date: fields.date || nowIso(),
           odometer_at_service: Number(fields.odometer_at_service || 0),
-          type: fields.type,
-          category: fields.category,
-          description: fields.description || '',
+          entries,
+          diagnostic: fields.diagnostic || '',
           parts_used: (fields.parts_used || [])
             .filter((p) => p && p.name)
             .map((p) => ({ name: p.name, qty: Number(p.qty || 1), unit_cost: Number(p.unit_cost || 0) })),
@@ -142,6 +180,8 @@ export function FleetProvider({ children }) {
           odometer_km: Math.max(0, Number(input.odometer_km || 0)),
           status: input.status || 'operationnel',
           assigned_to: (input.assigned_to || '').trim(),
+          site: (input.site || '').trim(),
+          tags: Array.isArray(input.tags) ? input.tags.map((t) => String(t).trim()).filter(Boolean) : [],
           created_at: nowIso(),
           retired: false,
           retired_at: null
@@ -178,6 +218,41 @@ export function FleetProvider({ children }) {
 
       deleteTicket(id) {
         dispatch({ type: 'deleteTicket', id })
+      },
+
+      /** Enregistre un filtre d'affichage personnalisé (chip persisté sur le dashboard). */
+      addSavedFilter(filter) {
+        const saved = { id: uid(), ...filter }
+        dispatch({ type: 'addFilter', filter: saved })
+        return saved
+      },
+
+      deleteSavedFilter(id) {
+        dispatch({ type: 'deleteFilter', id })
+      },
+
+      /** Retire une étiquette de tous les véhicules du parc. */
+      removeTag(tag) {
+        dispatch({ type: 'removeTag', tag })
+      },
+
+      /** Ajoute un lieu d'affectation à la liste gérée (multi-site). */
+      addSite(name) {
+        const value = String(name || '').trim()
+        if (!value) return
+        dispatch({ type: 'addSite', name: value })
+      },
+
+      /** Renomme un site et met à jour les véhicules qui l'utilisent. */
+      renameSite(from, to) {
+        const next = String(to || '').trim()
+        if (!next || from === next) return
+        dispatch({ type: 'renameSite', from, to: next })
+      },
+
+      /** Retire un site de la liste et l'efface des véhicules qui l'utilisent. */
+      removeSite(name) {
+        dispatch({ type: 'removeSite', name })
       },
 
       resetToDemo() {

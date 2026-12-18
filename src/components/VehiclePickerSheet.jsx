@@ -13,18 +13,18 @@ export default function VehiclePickerSheet({ open, onClose, vehicles, onPick }) 
             key={v.id}
             type="button"
             onClick={() => onPick(v.id)}
-            className="flex w-full items-center gap-3 rounded-xl bg-shop-850 p-3 text-left ring-1 ring-white/5 transition hover:bg-shop-800 active:scale-[0.99]"
+            className="flex w-full items-center gap-3 rounded-xl bg-surface-2 p-3 text-left ring-1 ring-line transition hover:ring-brand-500/40 active:scale-[0.99]"
           >
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-sm font-bold text-slate-100">{v.id}</span>
+                <span className="font-mono text-sm font-bold text-ink">{v.id}</span>
                 <StatusBadge status={v.status} />
               </div>
-              <p className="mt-0.5 truncate text-xs text-slate-400">
+              <p className="mt-0.5 truncate text-xs text-muted">
                 {v.name} · {v.brand_model}
               </p>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-slate-400">
+            <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-muted">
               <Gauge size={14} /> {formatKm(v.odometer_km)}
             </span>
           </button>

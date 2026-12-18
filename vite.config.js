@@ -22,8 +22,8 @@ export default defineConfig({
         lang: 'fr',
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: '#0f172a',
-        background_color: '#0f172a',
+        theme_color: '#f41e43',
+        background_color: '#f6f7f9',
         start_url: base,
         scope: base,
         icons: [
@@ -38,7 +38,23 @@ export default defineConfig({
         clientsClaim: true,
         // Toutes les navigations retombent sur le shell (routes SPA : /vehicle/…, /settings).
         navigateFallback: `${base}index.html`,
-        navigateFallbackDenylist: [/^\/api\//]
+        navigateFallbackDenylist: [/^\/api\//],
+        // Police de marque (Google Fonts) mise en cache pour un usage hors-ligne.
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'google-fonts-stylesheets' }
+          },
+          {
+            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'google-fonts-webfonts',
+              expiration: { maxEntries: 8, maxAgeSeconds: 60 * 60 * 24 * 365 }
+            }
+          }
+        ]
       },
       devOptions: {
         enabled: true,

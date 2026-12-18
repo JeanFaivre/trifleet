@@ -2,8 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------------------------------------------------------------------------
+   Thème : variables CSS sémantiques.
+   `:root` = thème clair (charte Yokler, fond blanc).
+   `.dark`  = thème sombre (usage terrain de nuit).
+--------------------------------------------------------------------------- */
 :root {
+  color-scheme: light;
+  --c-bg: 244 246 249;
+  --c-surface: 255 255 255;
+  --c-surface-2: 237 240 245;
+  --c-line: 222 227 234;
+  --c-ink: 15 23 42;
+  --c-muted: 71 85 105;
+  --c-subtle: 130 142 160;
+}
+
+.dark {
   color-scheme: dark;
+  --c-bg: 9 13 22;
+  --c-surface: 17 23 37;
+  --c-surface-2: 28 36 54;
+  --c-line: 43 53 73;
+  --c-ink: 236 240 246;
+  --c-muted: 160 172 190;
+  --c-subtle: 116 130 150;
 }
 
 @layer base {
@@ -14,15 +37,15 @@
   }
 
   body {
-    @apply bg-shop-900 text-slate-200 antialiased;
+    @apply bg-bg text-ink antialiased;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: none;
   }
 
-  /* Champs de date/heure lisibles sur fond sombre (iOS) */
+  /* Champs de date/heure lisibles dans les deux thèmes */
   input[type='datetime-local'],
   input[type='date'] {
-    @apply text-slate-100;
+    @apply text-ink;
   }
 }
 
@@ -49,37 +72,37 @@
 
 @layer components {
   .card {
-    @apply rounded-2xl bg-shop-850 ring-1 ring-white/5;
+    @apply rounded-2xl bg-surface ring-1 ring-line;
   }
 
   .btn {
     @apply inline-flex min-h-touch items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition active:scale-[0.98];
   }
   .btn-primary {
-    @apply bg-brand-500 text-shop-950 hover:bg-brand-400;
+    @apply bg-brand-500 text-white hover:bg-brand-600;
   }
   .btn-ghost {
-    @apply bg-white/5 text-slate-200 ring-1 ring-white/10 hover:bg-white/10;
+    @apply bg-surface text-ink ring-1 ring-line hover:bg-surface-2;
   }
   .btn-danger {
-    @apply bg-red-500/15 text-red-300 ring-1 ring-red-500/30 hover:bg-red-500/25;
+    @apply bg-red-500/10 text-red-600 ring-1 ring-red-500/30 hover:bg-red-500/20 dark:text-red-400;
   }
 
   .input {
-    @apply w-full rounded-xl bg-shop-900 px-3 py-2.5 text-slate-100 ring-1 ring-white/10 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/60;
+    @apply w-full rounded-xl bg-surface-2 px-3 py-2.5 text-ink ring-1 ring-line placeholder:text-subtle focus:outline-none focus:ring-2 focus:ring-brand-500/60;
   }
 
   .label {
-    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-slate-400;
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-muted;
   }
 
   .chip {
     @apply inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 text-xs font-semibold ring-1 transition;
   }
   .chip-off {
-    @apply bg-white/5 text-slate-400 ring-white/10 hover:bg-white/10;
+    @apply bg-surface text-muted ring-line hover:bg-surface-2;
   }
   .chip-on {
-    @apply bg-brand-500/20 text-brand-400 ring-brand-500/50;
+    @apply bg-brand-500/15 text-brand-600 ring-brand-500/40 dark:text-brand-300;
   }
 }
